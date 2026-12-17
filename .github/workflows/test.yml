@@ -1,0 +1,33 @@
+name: test
+on:
+  push:
+  pull_request:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        include:
+          - { version: "1.3.0", variant: "", port: "6379" }
+          - { version: "1.3.0", variant: "full", port: "6390" }
+          - { version: "latest", variant: "", port: "6379" }
+          - { version: "1.3.0", variant: "", port: "6391", args: "--maxmemory 64mb" }
+    steps:
+      - uses: actions/checkout@v4
+      - id: kv
+        uses: ./
+        with:
+          version: ${{ matrix.version }}
+          variant: ${{ matrix.variant }}
+          port: ${{ matrix.port }}
+          args: ${{ matrix.args }}
+      - name: Talk to it with redis-cli
+        run: |
+          sudo apt-get install -y -qq redis-tools > /dev/null
+          redis-cli -p ${{ matrix.port }} PING
+          redis-cli -p ${{ matrix.port }} SET hello world
+          test "$(redis-cli -p ${{ matrix.port }} GET hello)" = "world"
+          echo "image: ${{ steps.kv.outputs.image }}"
+      - name: Lua works on the full image
+        if: matrix.variant == 'full'
+        run: test "$(redis-cli -p ${{ matrix.port }} EVAL "return redis.call('PING')" 0)" = "PONG"
