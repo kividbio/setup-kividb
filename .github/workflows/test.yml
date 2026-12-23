@@ -8,10 +8,10 @@ jobs:
     strategy:
       matrix:
         include:
-          - { version: "1.3.0", variant: "", port: "6379" }
-          - { version: "1.3.0", variant: "full", port: "6390" }
+          - { version: "1.3.1", variant: "", port: "6379" }
+          - { version: "1.3.1", variant: "full", port: "6390" }
           - { version: "latest", variant: "", port: "6379" }
-          - { version: "1.3.0", variant: "", port: "6391", args: "--maxmemory 64mb" }
+          - { version: "1.3.1", variant: "", port: "6391", args: "--maxmemory 64mb" }
     steps:
       - uses: actions/checkout@v4
       - id: kv
