@@ -15,7 +15,7 @@ steps:
 
 | Input | Default | Description |
 |---|---|---|
-| `version` | `1.3.2` | KiviDB version, or `latest`. |
+| `version` | `1.3.3` | KiviDB version, or `latest`. |
 | `variant` | (empty) | `full` adds Lua scripting (EVAL/EVALSHA) and every module; also `lua` or `tls`. Apps using Lua, such as BullMQ or Redlock, need `full`. |
 | `port` | `6379` | Host port. Clients connect to `localhost:<port>`. |
 | `args` | (empty) | Extra arguments for the server, e.g. `--maxmemory 256mb`. |
@@ -26,7 +26,7 @@ steps:
 
 | Output | Description |
 |---|---|
-| `image` | The image that was started, e.g. `kividb/kividb:v1.3.2`. |
+| `image` | The image that was started, e.g. `kividb/kividb:v1.3.3`. |
 | `port` | The host port. |
 
 ## Examples
